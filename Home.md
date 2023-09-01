@@ -1,5 +1,5 @@
 # Benchmarks
-> ## Rust
+> ## [Rust](/nateybear/parallel-racers/wiki/Rust)
 
 # How to use Makefile
 
