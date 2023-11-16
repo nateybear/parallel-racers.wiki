@@ -6,15 +6,24 @@
 
 There are multiple terminals available on the VM. If you are a Windows user that is used to CMD prompt or Powershell, those are available. If you are a Unix user that is more comfortable with bash, this is available via the Cygwin terminal.
 
-### `top`
+### Resource Monitoring
+
+It is good practice to monitor the resources your operations are using on the VM, both before parallelization of an operation and after it is parallelized.  This allows the user to observe the incremental memory and processing power demanded from the parallelized operations in addition to other users' concurrent allocations (more on this in sections below).
+
+#### `top`
 
 In the Cygwin terminal, the `top` command is available to monitor system resources. The display will show you CPU usage on the 40 cores in the VM, as well as memory usage. There are many things you can do to customize the display of your `top` window. See the resources [here](https://opensource.com/article/18/8/top-tips-speed-up-computer).
+
+#### Windows Task Manager
+[PLACEHOLDER]
 
 ### File transfer
 
 There are two main ways that you can copy files between your computer and the VM. The first is to use the `scp` command. You can refer to your account on the VM as `<EID>@ovrw-econ-p02.la.utexas.edu`. If you are not comfortable using `scp` on the command line, you can use a GUI `scp` client like WinSCP. 
 
-The other way to transfer files is within the Remote Desktop Connect application on your local computer. Edit your connection settings, then click “add folders”… PLACEHOLDER
+The other way to transfer files is within the Remote Desktop Connect application on your local computer. Edit your connection settings, then click “add folders”… [PLACEHOLDER, different instructions for Windows ("local resources" tab) vs. Mac/Linux]
+
+Note: Do NOT use Box Drive or Box.com to transfer or download files to the VM.  [This causes  XX... (can't remember the issue)]
 
 ## General Performance Tips
 
@@ -34,10 +43,19 @@ The VM is comprised of 40 cores, or 40 CPUs. Each CPU can execute *one* instruct
 
 In order to make use of all of these cores in your program, you must *spawn subprocesses*. You can think of these as “slaves” of the main process that will be killed when your main process exits. Each of these subprocesses has their *own* memory space, that is, variables that they store, libraries that are loaded, etc. Some languages (Matlab, Python) will automatically load all of the variables and libraries from the main process into the subprocesses when you use parallelization techniques. Other languages (Julia, R) require you to explicitly load the variables and functions that you need in your subprocesses. The trade-off is ease-of—use vs memory efficiency: If you use Python and spawn 40 subprocesses, the memory footprint of your program will immediately increase by 40X. You can control this if you use Julia at the expense of having to explicitly state what you want to share between subprocesses.
 
+NOTE: Since multiple users share the 40 cores, it is best practice to avoid spawning 40 subprocesses, since all 40 cores would then be used for your parallelized operation.  While the CPU will allocate processes efficiently over cores and time in the event of an overload from multiple users, using all 40 cores may slow down the operations of other users and VM performance overall.  It is also worth noting that generating additional subprocesses requires more overhead operations (communication between subprocesses and the master process), so the incremental gains from using additional cores may not be very large.  A good approach is to begin with a serial (non-parallel) version of your operation, observe the time it takes to run and resources used.  Then incrementally ratchet up the number of cores used, observing runtime and resource-demands in each instance, until you can run your parallelized operation with "sufficient" speed while not hogging too much system resources.  Also beware of packages that automatically run operations in parallel.  You will need to know how to control the resources that these packages utilize, as they may default to use all available cores.
+
 Typically, you want to think about problems that are “embarrassingly parallel.” This means that each subproblem can be run without any dependence on the entire state at once. One good example is computing a likelihood. When sampling is iid, the likelihood of each observation is independent of the likelihood of any other observation. This means that we can send the values for one observation to a subprocess, then compute the likelihood in this subprocess and send the result back to the main process. Another type of embarrassingly parallel problem is bootstrapping: For one resample of your data, you can compute parameter estimates without relying on any of the other bootstrap resamples.
+
+[XX Should we discuss multithread vs multiprocess?]
 
 ## Example Parallel Problems
 
 ### Rust
 
 ### Multinomial Choice
+
+## General Comparison of Languages: python, matlab, julia
+
+### Speed Tests: single thread vs. multiple threads
+[Should we add this code with some language-specific descriptions and runtimes to the repo? Or at least general takeaways?]
