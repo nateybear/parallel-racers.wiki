@@ -32,7 +32,7 @@ The other way to transfer files is within the Remote Desktop Connect application
 
 Avoid for-loops wherever possible. Language compilers (i.e. Julia) can sometimes “unroll” loops and make then run comparably fast to vector operations—see [here](https://en.wikipedia.org/wiki/Loop_unrolling) for more information. For the most part, however, operations expressed as matrix-vector operations will run faster than those expressed using loops. This is due to years of optimization in computation that goes into frameworks like BLAS and LAPACK for linear algebra.  [Here](https://www.pythonlikeyoumeanit.com/Module3_IntroducingNumpy/VectorizedOperations.html) is an article demonstrating the gains of vectorized operations relative to explicit for-loops in python.
 
-"Broadcast" operations are an excellent way to perform mathematical commands on arrays of different shapes, where a for-loop might otherwise be necessary.  These operations exist in most languages, e.g. [python](https://realpython.com/numpy-array-programming/#broadcasting), [julia](https://www.geeksforgeeks.org/broadcasting-across-arrays-in-julia/), [matlab](https://fanwangecon.github.io/M4Econ/amto/array/htmlpdfm/fs_broadcast_expand.html).
+"Broadcast" operations are an excellent (the fastest) way to perform mathematical commands on arrays of different shapes, where a for-loop might otherwise be necessary.  These operations exist in most languages, e.g. [python](https://realpython.com/numpy-array-programming/#broadcasting), [julia](https://www.geeksforgeeks.org/broadcasting-across-arrays-in-julia/), [matlab](https://fanwangecon.github.io/M4Econ/amto/array/htmlpdfm/fs_broadcast_expand.html).
 
 ### Memory efficiency
 
