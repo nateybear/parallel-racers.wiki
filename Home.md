@@ -1,24 +1,24 @@
 # Welcome
 
-## Managing VM
+# Managing VM
 
-### Terminals
+## Terminals
 
 There are multiple terminals available on the VM. If you are a Windows user that is used to CMD prompt or Powershell, those are available. If you are a Unix user that is more comfortable with bash, this is available via the Cygwin terminal.
 
-### Resource Monitoring
+## Resource Monitoring
 
 It is good practice to monitor the resources your operations are using on the VM, both before parallelization of an operation and after it is parallelized.  This allows the user to observe the incremental memory and processing power demanded from the parallelized operations in addition to other users' concurrent allocations (more on this in sections below).
 
-#### `top`
+### `top`
 
 In the Cygwin terminal, the `top` command is available to monitor system resources. The display will show you CPU usage on the 40 cores in the VM, as well as memory usage. There are many things you can do to customize the display of your `top` window. See the resources [here](https://opensource.com/article/18/8/top-tips-speed-up-computer).
 
-#### Windows Task Manager
+### Windows Task Manager
 
 The Windows Task Manager offers a birds-eye view of system resources being used at any given time, although it is less precise than what is available in Cygwin `top`.  The "performance" tab displays a utilization chart for each processor core and information about total utilization.  The "users" tab displays shares of CPU, RAM and disk-memory occupied by each user at any given time; this tab can be very useful for quickly monitoring your usage of system resources relative to that of other users.
 
-### File transfer
+## File transfer
 
 There are two main ways that you can copy files between your computer and the VM. The first is to use the `scp` command. You can refer to your account on the VM as `<EID>@ovrw-econ-p02.la.utexas.edu`. If you are not comfortable using `scp` on the command line, you can use a GUI `scp` client like WinSCP. 
 
@@ -26,21 +26,21 @@ The other way to transfer files is within the Remote Desktop Connect application
 
 *NOTE*: Do NOT use Box Drive or Box.com to transfer or download files to the VM.  [This causes  XX... (can't remember the issue)]
 
-## General Performance Tips
+# General Performance Tips
 
-### Loops vs. Vectorization
+## Loops vs. Vectorization
 
 Avoid for-loops wherever possible. Language compilers (i.e. Julia) can sometimes “unroll” loops and make then run comparably fast to vector operations—see [here](https://en.wikipedia.org/wiki/Loop_unrolling) for more information. For the most part, however, operations expressed as matrix-vector operations will run faster than those expressed using loops. This is due to years of optimization in computation that goes into frameworks like BLAS and LAPACK for linear algebra.  [Here](https://www.pythonlikeyoumeanit.com/Module3_IntroducingNumpy/VectorizedOperations.html) is an article demonstrating the gains of vectorized operations relative to explicit for-loops in python.
 
 "Broadcast" operations are an excellent (the fastest) way to perform mathematical commands on arrays of different shapes, where a for-loop might otherwise be necessary.  These operations exist in most languages optimized for linear algebra, e.g. [python](https://realpython.com/numpy-array-programming/#broadcasting), [julia](https://www.geeksforgeeks.org/broadcasting-across-arrays-in-julia/), [matlab](https://fanwangecon.github.io/M4Econ/amto/array/htmlpdfm/fs_broadcast_expand.html).
 
-### Memory efficiency
+## Memory efficiency
 
 Storage on disk is not the same as storage in memory. The number “1.0” in a CSV file takes 3 bytes to represent, but the number 1.0 in your programming language takes 8 bytes to represent. Furthermore, if you parallelize your code (see below) and copy your data to 40 different workers, then your program will take 40 times as much memory. So—just because you have a 10GB CSV file and our VM has 250GB of RAM doesn’t mean that you won’t crash the VM when you start your estimation procedure.  The VM is very susceptible to crashes due to memory overload.
 
 *NOTE*: Even though a process is stalled (e.g. once it has completed), it may still occupy RAM.  Once your program completes, ensure that you close out of your GUI or command-line instance that is holding data in memory, and confirm the memory draw no longer exists using one of the resource monitoring methods described above.
 
-### Parallelization
+## Parallelization
 
 *How* to parallelize your code will depend on the specific problem that you are solving, as well as the language you are using. We will share some example problems below, and on other pages you can find instructions for specific languages. Here, we want to share at a high level how parallel computation works in a computer.
 
@@ -54,13 +54,13 @@ Typically, you want to think about problems that are “embarrassingly parallel.
 
 [XX Should we discuss multithread vs multiprocess?]
 
-## Example Parallel Problems
+# Example Parallel Problems
 
-### Rust
+## Rust
 
-### Multinomial Choice
+## Multinomial Choice
 
-## General Comparison of Languages: python, matlab, julia
+# General Comparison of Languages: python, matlab, julia
 
-### Speed Tests: single thread vs. multiple threads
+## Speed Tests: single thread vs. multiple threads
 [Should we add this code with some language-specific descriptions and runtimes to the repo? Or at least general takeaways?]
