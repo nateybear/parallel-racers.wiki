@@ -1,4 +1,4 @@
-We implement a simulated multinomial choice problem to test the multithreading capabilities of the VM, utilizing vectorized operations and just-in-time compilation at times and depending on language.
+We implement a simulated multinomial choice problem to test the multithreading capabilities of the VM, utilizing loops, vectorized operations and/or just-in-time compilation, at times and depending on language.
 
 # Assumptions
 
