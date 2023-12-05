@@ -16,4 +16,6 @@ We simulate data along the three dimensions, generate a vector of fake consumer 
 
 # python
 
-most numpy functions 
+`numpy` vector operations are precompiled to C and benefit from implicit parallelization.  So they apparently cannot be additionally multithreaded.  One way to speed up calculation time is to use [just-in-time (jit) compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation).
+
+Several python packages jit compile numpy operations.  `jax` is very flexible and easily converts numpy functions to machine code for jit compilation.  `numba` does the same thing, differently, and is said to be somewhat faster than `jax`.  However, `numba` is less flexible.  For example, `numba` does not support axis calls in `numpy` functions, nor does it support matrix multiplication of matrices with dimension larger than 2.  So a three-dimensional problem like this is inconvenient to program in `numba`, while it is very easy to convert existing code to jit compilation with `jax`.
