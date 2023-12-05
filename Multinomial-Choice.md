@@ -14,3 +14,6 @@ $U_{ijs} = \beta_0 + (\beta_1 + \beta_2 W_i + \beta_3 S_s) X_j$
 
 We simulate data along the three dimensions, generate a vector of fake consumer choices, and assume fixed parameter values.  Then we measure the time it takes to compute conditional choice probabilities for each consumer-choice pair, integrating-out simulants, as well as the total log-likelihood given the fake choices.
 
+# python
+
+most numpy functions 
