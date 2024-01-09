@@ -93,4 +93,4 @@ The [`JuliaGPU`](https://juliagpu.org/) organization has done a lot of work to c
 
 ### Asynchronous Programming
 
-Julia also has advanced facilities for a type of async programming called [cooperative multitasking](https://en.wikipedia.org/wiki/Cooperative_multitasking), based on the `Task` mechanism. You can read about this [here](https://docs.julialang.org/en/v1/manual/asynchronous-programming/). It is particularly useful if you are doing a lot of HTTP requests in your code. Otherwise, it's in the category of "interesting but not directly related to numerical programming."
+Julia also has advanced facilities for a type of async programming called [cooperative multitasking](https://en.wikipedia.org/wiki/Cooperative_multitasking) (also called [green threading](https://en.wikipedia.org/wiki/Green_thread)), based on the `Task` mechanism. You can read about this [here](https://docs.julialang.org/en/v1/manual/asynchronous-programming/). It is particularly useful if you are doing a lot of HTTP requests in your code. Otherwise, it's in the category of "interesting but not directly related to numerical programming."
