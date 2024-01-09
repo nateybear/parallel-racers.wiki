@@ -72,9 +72,9 @@ To return a vector mapping each element in your `range`, use the `vcat` reducer:
 end
 ```
 
-### Extras
+## Extras
 
-#### Shared Arrays
+### Shared Arrays
 
 You can use the [`SharedArrays`](https://docs.julialang.org/en/v1/manual/distributed-computing/#man-shared-arrays) module to create arrays that are shared across processes (instead of copying arrays across processes). The preference for copying over `SharedArray` usage is that it's easier to shoot yourself in the foot with a `SharedArray`. For example, the second reducer example could also be written as
 ```julia
@@ -87,10 +87,10 @@ end
 ```
 In this code it's possible to create race conditions, though, whereas in the `vcat` reducer code it's impossible to create a race condition.
 
-#### Julia GPU
+### Julia GPU
 
 The [`JuliaGPU`](https://juliagpu.org/) organization has done a lot of work to create abstractions for things that look and behave like normal Julia arrays but are actually stored and running on GPUs. There's a long way to go with this but it has a promising future.
 
-#### Asynchronous Programming
+### Asynchronous Programming
 
 Julia also has advanced facilities for a type of async programming called [cooperative multitasking](https://en.wikipedia.org/wiki/Cooperative_multitasking), based on the `Task` mechanism. You can read about this [here](https://docs.julialang.org/en/v1/manual/asynchronous-programming/). It is particularly useful if you are doing a lot of HTTP requests in your code. Otherwise, it's in the category of "interesting but not directly related to numerical programming."
