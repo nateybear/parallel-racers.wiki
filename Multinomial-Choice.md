@@ -19,3 +19,25 @@ We simulate data along the three dimensions, generate a vector of fake consumer 
 `numpy` vector and broadcast operations are precompiled to C and benefit from implicit parallelization.  So they apparently cannot be additionally multithreaded.  One way to speed up calculation time is to use [just-in-time (jit) compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation).
 
 Several python packages jit compile numpy operations.  [`jax`](https://jax.readthedocs.io/en/latest/jax-101/02-jitting.html) is very flexible and easily converts numpy functions to machine code for jit compilation.  [`numba`](https://numba.readthedocs.io/en/stable/user/jit.html) does the same thing, differently, and is said to be somewhat faster than `jax`.  However, `numba` is less flexible.  For example, `numba` does not support axis calls in `numpy` functions (e.g. `np.mean(array,axis=1)`), nor does it support matrix multiplication of arrays with dimension larger than 2.  So a three-dimensional problem like this is inconvenient to program in `numba`, whereas it is very easy to convert existing code to jit compilation with `jax` and potentially speed it up significantly.  For example, our base python implementation uses broadcast operations over numpy arrays to compute CCPs and the total log likelihood, and the `jax` implementation jit compiles the same operations.  The base python implementation takes about 30 seconds given the size of the problem while the jit-compiled version takes 4.6 seconds.
+
+# julia
+
+With julia we can take advantage of its outstanding broadcast methods to implement the choice probability calculation as a single operation on a three-dimensional array (aka a tensor). So we generate the individual level data $W$, as a $N\times 1\times 1$ vector. Then we generate the product characteristics, $X$, as a $1\times J \times 1$ vector. Last, we generate the $S$ simulation draws as a $1 \times 1 \times S$ vector. Then, the expression
+```julia
+CCPs = @. exp(β[1] + X * (β[2] + β[3] * W + β[4] * S))
+```
+generates a $N\times J \times S$ array where each element $ijs$ contains $e^{U_{ijs}}$. To compute the choice probability for each person $i$ and simulation draw $s$, we normalize across the second dimension, $J$, as so:
+```julia
+CCPs = CCPs ./ sum(CCPs, dims = 2)
+```
+And then we average across the third dimension, $S$, to get the choice probability for each $i$ and $j$:
+```julia
+CCPs = mean(CCPs, dims = 3)
+```
+
+When we move to the parallelized version, we make a few adjustments to how the code runs. In short, we need to choose two of these things to send to every worker process, and then one of these things becomes the thing that we iterate over in the `@distributed` for loop. $X$ and $S$ are smaller than $W$, so we'll make $W$ the thing that we loop over, since we don't have to send it to the worker processes (and this saves memory). The code is essentially the same, but now we are looping over $W$ on the outside:
+```julia
+@sync @distributed for w in eachrow(W)
+    # same code as before...
+end
+```
