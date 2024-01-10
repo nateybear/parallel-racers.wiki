@@ -94,3 +94,7 @@ The [`JuliaGPU`](https://juliagpu.org/) organization has done a lot of work to c
 ### Asynchronous Programming
 
 Julia also has advanced facilities for a type of async programming called [cooperative multitasking](https://en.wikipedia.org/wiki/Cooperative_multitasking) (also called [green threading](https://en.wikipedia.org/wiki/Green_thread)), based on the `Task` mechanism. You can read about this [here](https://docs.julialang.org/en/v1/manual/asynchronous-programming/). It is particularly useful if you are doing a lot of HTTP requests in your code. Otherwise, it's in the category of "interesting but not directly related to numerical programming."
+
+### The Unreasonable Effectiveness of Multiple Dispatch
+
+Not parallel-related, but [this talk](https://www.youtube.com/watch?v=kc9HwsxE1OY&t=54s) from a core Julia contributor is commonly referenced as a foundational talk for understanding how Julia works and how to use it effectively. For one more nugget, see [this blog post](https://invenia.github.io/blog/2019/11/06/julialang-features-part-2/) about trait-based dispatch in Julia.
