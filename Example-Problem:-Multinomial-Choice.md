@@ -1,4 +1,4 @@
-We implement a simulated multinomial choice problem to test the multithreading capabilities of the VM, utilizing loops, vectorized operations and/or just-in-time compilation, at times and depending on language.
+We implement a simulated multinomial choice problem to test the multithreading capabilities of the VM, utilizing loops, vectorized operations and/or just-in-time compilation, at times and depending on language.  Separately, we implement a fake version of the Rust problem (dynamic model of bus engine replacement), in which we calculate choice-specific value functions given data and a guess of parameters, using value function iteration one time (for the given parameters).  Excluding the contraction mapping, the Rust likelihood calculation is effectively a binomial choice problem.  [link](/tree/main/rust)
 
 # Assumptions
 
