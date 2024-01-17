@@ -22,9 +22,9 @@ The Windows Task Manager offers a birds-eye view of system resources being used 
 
 There are two main ways that you can copy files between your computer and the VM. The first is to use the `scp` command. You can refer to your account on the VM as `<EID>@ovrw-econ-p02.la.utexas.edu`. If you are not comfortable using `scp` on the command line, you can use a GUI `scp` client like WinSCP. 
 
-The other way to transfer files is within the Remote Desktop Connect application on your local computer. Edit your connection settings, then click “add folders”… [PLACEHOLDER, different instructions for Windows ("local resources" tab) vs. Mac/Linux]
+The other way to transfer files is within the Remote Desktop Connect application on your local computer. Here is a link to do this on [Mac](https://ticket.summithosting.com/hc/en-us/articles/360041678333-RDP-Adding-Local-Drives-Devices-Mac-OS-X-) and on [Windows](https://www.thesagenext.com/support/access-local-drive-files-from-remote-desktop-session).
 
-*NOTE*: Do NOT use Box Drive or Box.com to transfer or download files to the VM.  [This causes  XX... (can't remember the issue)]
+*NOTE*: Do NOT use Box Drive or Box.com to transfer or download files to the VM. There have been multiple issues with this in the past. Stick to the ways we described above.
 
 # General Performance Tips
 
