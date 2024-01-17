@@ -20,7 +20,7 @@ The Windows Task Manager offers a birds-eye view of system resources being used 
 
 ## File transfer
 
-There are two main ways that you can copy files between your computer and the VM. The first is to use the `scp` command. You can refer to your account on the VM as `<EID>@ovrw-econ-p02.la.utexas.edu`. If you are not comfortable using `scp` on the command line, you can use a GUI `scp` client like WinSCP. 
+There are two main ways that you can copy files between your computer and the VM. The first is to use the `scp` command. You can refer to your account on the VM as `<EID>@ovrw-econ-p02.la.utexas.edu`.  Note that this is the address for the IO VM.  If you are in a different research field with a separate VM allocation, the address will differ slightly.  If you are not comfortable using `scp` on the command line, you can use a GUI `scp` client like WinSCP. 
 
 The other way to transfer files is within the Remote Desktop Connect application on your local computer. Here is a link to do this on [Mac](https://ticket.summithosting.com/hc/en-us/articles/360041678333-RDP-Adding-Local-Drives-Devices-Mac-OS-X-) and on [Windows](https://www.thesagenext.com/support/access-local-drive-files-from-remote-desktop-session).
 
