@@ -6,7 +6,7 @@ We implement a simulated multinomial choice problem to test the multithreading c
 
 10 product choices, each with scalar product characteristic $X_j$.
 
-We assume that there is an unobserved consumer-specific component of the indirect utility, $S_i$. We assume that $S_i$ is an i.i.d normal distribution and use 1,000 simulation draws for each consumer to form the simulated-likelihood. 
+We assume that there is an unobserved consumer-specific component of the indirect utility, $S_i$. We assume that $S_i$ is i.i.d normal and use 1,000 simulation draws for each consumer to form the simulated-likelihood. 
 
 Given parameters, $\beta = (\beta_0, \beta_1, \beta_2)$, the indirect utility for the $i$-th consumer and the $j$-th product is given by, 
 
