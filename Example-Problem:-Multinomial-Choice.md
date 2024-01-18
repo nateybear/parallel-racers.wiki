@@ -6,9 +6,9 @@ We implement a simulated multinomial choice problem to test the multithreading c
 
 10 product choices, each with scalar product characteristic $X_j$.
 
-There is an unobserved consumer-specific component of the indirect utility, $S_i$. We assume that $S_i$ follows an i.i.d normal distribution and use 1,000 simulation draws for each consumer to form the simulated-likelihood. 
+We assume that there is an unobserved consumer-specific component of the indirect utility, $S_i$. We assume that $S_i$ follows an i.i.d normal distribution and use 1,000 simulation draws for each consumer to form the simulated-likelihood. 
 
- for parameters $\beta = (\beta_0, \beta_1, \beta_2)$, the indirect utility for the $i$-th consumer and the $j$-th product, 
+Given parameters, $\beta = (\beta_0, \beta_1, \beta_2)$, the indirect utility for the $i$-th consumer and the $j$-th product is given by, 
 
 $U_{ij} = \beta_0 + (\beta_1 + \beta_2 W_i + \beta_3 S_i) X_j + \varepsilon_{ij}$. 
 
@@ -43,3 +43,10 @@ When we move to the parallelized version, we make a few adjustments to how the c
     # same code as before...
 end
 ```
+
+# Matlab 
+
+Matlab's implementation is similar to Julia's. For a ``realistic'' serial implementation, the data structures and use of tensor operations are nearly identical to the Julia example above. For the parallelized implementation, instead of using a distributed macro (@distributed) we simply replace a standard for loop (over the $W$ structure) with Matlab's [parfor](https://www.mathworks.com/help/parallel-computing/parfor.html). In addition to the built-in parallel for loop implementation there is [parfeval](https://www.mathworks.com/help/parallel-computing/parallel.pool.parfeval.html) which applies a user defined function over a set of inputs in parallel. 
+
+Note. The parallel toolbox is required to use both parfor and parfeval. This toolbox is included on the VM and academic licenses, however it may not be available across every system you may use.  
+
