@@ -8,13 +8,13 @@ We implement a simulated multinomial choice problem to test the multithreading c
 
 There is an unobserved consumer-specific component of the indirect utility, $S_i$. We assume that $S_i$ follows an i.i.d normal distribution and use 1,000 simulation draws for each consumer to form the simulated-likelihood. 
 
-Then for parameters $\beta = (\beta_0, \beta_1, \beta_2)$, the indirect utility for the $i$-th consumer and the $j$-th product, 
+ for parameters $\beta = (\beta_0, \beta_1, \beta_2)$, the indirect utility for the $i$-th consumer and the $j$-th product, 
 
 $U_{ij} = \beta_0 + (\beta_1 + \beta_2 W_i + \beta_3 S_i) X_j + \varepsilon_{ij}$. 
 
 Where $\varepsilon_{ij}$ is the idiosyncratic component, which is assumed to be distributed according to a type 1 extreme value distribution.
 
-We simulate data along the three dimensions, generate a vector of fake consumer choices, and assume fixed parameter values.  Then we measure the time it takes to compute conditional choice probabilities (CCPs) for each consumer-choice pair, integrating-out simulants (using the 1000 draws of $S_i$), as well as the total log-likelihood given the fake choices.
+We draw $(X_j, W_i, S_i)$ for each of the individuals and products, generate a vector of fake consumer choices, and assume fixed parameter values. Then we measure the time it takes to compute conditional choice probabilities (CCPs) for each consumer-choice pair, integrating-out simulants (using the 1000 draws of $S_i$), as well as the total log-likelihood given the fake choices.
 
 # python
 
