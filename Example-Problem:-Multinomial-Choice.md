@@ -16,12 +16,6 @@ Where $\varepsilon_{ij}$ is the idiosyncratic component, which is assumed to be 
 
 We draw $(X_j, W_i, S_i)$ for each of the individuals and products, generate a vector of fake consumer choices, and assume fixed parameter values. Then we measure the time it takes to compute conditional choice probabilities (CCPs) for each consumer-choice pair, integrating-out simulants (using the 1000 draws of $S_i$), as well as the total log-likelihood given the fake choices.
 
-# python
-
-`numpy` vector and broadcast operations are precompiled to C and benefit from implicit parallelization.  So they apparently cannot be additionally multithreaded.  One way to speed up calculation time is to use [just-in-time (jit) compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation).
-
-Several python packages jit compile numpy operations.  [`jax`](https://jax.readthedocs.io/en/latest/jax-101/02-jitting.html) is very flexible and easily converts numpy functions to machine code for jit compilation.  [`numba`](https://numba.readthedocs.io/en/stable/user/jit.html) does the same thing, differently, and is said to be somewhat faster than `jax`.  However, `numba` is less flexible.  For example, `numba` does not support axis calls in `numpy` functions (e.g. `np.mean(array,axis=1)`), nor does it support matrix multiplication of arrays with dimension larger than 2.  So a three-dimensional problem like this is inconvenient to program in `numba`, whereas it is very easy to convert existing code to jit compilation with `jax` and potentially speed it up significantly.  For example, our base python implementation uses broadcast operations over numpy arrays to compute CCPs and the total log likelihood, and the `jax` implementation jit compiles the same operations.  The base python implementation takes about 30 seconds given the size of the problem while the jit-compiled version takes 4.6 seconds.
-
 # julia
 
 With julia we can take advantage of its outstanding broadcast methods to implement the choice probability calculation as a single operation on a three-dimensional array (aka a tensor). So we generate the individual level data $W$, as a $N\times 1\times 1$ vector. Then we generate the product characteristics, $X$, as a $1\times J \times 1$ vector. Last, we generate the $S$ simulation draws as a $1 \times 1 \times S$ vector. Then, the expression
@@ -43,6 +37,12 @@ When we move to the parallelized version, we make a few adjustments to how the c
     # same code as before...
 end
 ```
+
+# python
+
+`numpy` vector and broadcast operations are precompiled to C and benefit from implicit parallelization.  So they apparently cannot be additionally multithreaded.  One way to speed up calculation time is to use [just-in-time (jit) compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation).
+
+Several python packages jit compile numpy operations.  [`jax`](https://jax.readthedocs.io/en/latest/jax-101/02-jitting.html) is very flexible and easily converts numpy functions to machine code for jit compilation.  [`numba`](https://numba.readthedocs.io/en/stable/user/jit.html) does the same thing, differently, and is said to be somewhat faster than `jax`.  However, `numba` is less flexible.  For example, `numba` does not support axis calls in `numpy` functions (e.g. `np.mean(array,axis=1)`), nor does it support matrix multiplication of arrays with dimension larger than 2.  So a three-dimensional problem like this is inconvenient to program in `numba`, whereas it is very easy to convert existing code to jit compilation with `jax` and potentially speed it up significantly.  For example, our base python implementation uses broadcast operations over numpy arrays to compute CCPs and the total log likelihood, and the `jax` implementation jit compiles the same operations.  The base python implementation takes about 30 seconds given the size of the problem while the jit-compiled version takes 4.6 seconds.
 
 # Matlab 
 
