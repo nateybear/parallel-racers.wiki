@@ -39,10 +39,13 @@ end
 ```
 
 # python
+The serial implementation in python is nearly identical to that in julia: broadcast operations over three-dimensional tensors.  However, this implementation by default is slower than in julia because julia ``jit`` compiles these operations automatically, while python does not.
 
-`numpy` vector and broadcast operations are precompiled to C and benefit from implicit parallelization.  So they apparently cannot be additionally multithreaded.  One way to speed up calculation time is to use [just-in-time (jit) compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation).
+`numpy` vector and broadcast operations are precompiled to C and benefit from implicit parallelization.  So they apparently cannot be additionally multithreaded.  However, one can speed up calculation time for the serial implementation, such that its performance is comparable to that of julia by telling python to use [just-in-time (jit) compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation).
 
 Several python packages jit compile numpy operations.  [`jax`](https://jax.readthedocs.io/en/latest/jax-101/02-jitting.html) is very flexible and easily converts numpy functions to machine code for jit compilation.  [`numba`](https://numba.readthedocs.io/en/stable/user/jit.html) does the same thing, differently, and is said to be somewhat faster than `jax`.  However, `numba` is less flexible.  For example, `numba` does not support axis calls in `numpy` functions (e.g. `np.mean(array,axis=1)`), nor does it support matrix multiplication of arrays with dimension larger than 2.  So a three-dimensional problem like this is inconvenient to program in `numba`, whereas it is very easy to convert existing code to jit compilation with `jax` and potentially speed it up significantly.  For example, our base python implementation uses broadcast operations over numpy arrays to compute CCPs and the total log likelihood, and the `jax` implementation jit compiles the same operations.  The base python implementation takes about 30 seconds given the size of the problem while the jit-compiled version takes 4.6 seconds.
+
+Moving to the parallelized version, we drop the ``jit`` compilation (although these methods can be combined, see [here](https://jax.readthedocs.io/en/latest/multi_process.html) and [here](https://stackoverflow.com/questions/76536601/jax-vmap-vs-pmap-vs-python-multiprocessing)), and utilize python's `pool` package in the `multiprocessing` library.
 
 # Matlab 
 
