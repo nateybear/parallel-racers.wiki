@@ -8,7 +8,13 @@ from multiprocessing import Pool
 import functools
 ```
 
-The most important rule to follow is that all operations should be defined functionally in the preamble of your program.  
+The most important rule to follow is that all operations should be defined functionally in the preamble of your program.  We only actually call these operations subject to the conditional.  E.g:
+```python
+if __name__ == '__main__':
+    n_processes = 20
+    output = function(n_processes)
+``` 
+Here the function should call all operations through a series of nested functions.
 
 # Just-in-time compilation
 
