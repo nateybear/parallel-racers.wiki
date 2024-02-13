@@ -28,7 +28,7 @@ if __name__ == '__main__':
     n_processes = 20
     output = outer_function(n_processes)
 ``` 
-Here the function should call all operations through a series of nested functions.
+Here the function should call all operations through a series of nested functions.  XX explain what will happen if you call operations above.
 
 # Just-in-time compilation
 
