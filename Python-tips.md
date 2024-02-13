@@ -7,28 +7,33 @@ Call the multiprocessing `Pool` package.  Also import `functools` so we can free
 from multiprocessing import Pool
 import functools
 ```
-
+Now define our function to be parallelized.  This replaces a `for-loop` and takes an iterable input (e.g. a python list).
 ```python
 def par_inner_function(input1,input2,iterable):
     ## operations performed in parallel for each element of iterable
     return output
     ## returns a list of outputs corresponding to each element of iterable
 ```
-
+The iterable should be mapped into the parallelized function under `Pool.map` (or `starmap` for multiple iterables--check the docs) in an outer function.  But first, we freeze inputs other than the iterable into the inner function, generating a partial function.
 ```python
-def outer_function(n_processes):
-    ## XX
-    XX
-    ## XX
+def outer_function(n_processes,input1,input2,iterable):
+    ## freeze inputs other than iterable into partial function, so they can be distributed to each child process
+    partial_par_inner_function = functools.partial(par_inner_function,input1,input2)
+    ## call Pool and map iterable into partial parallelized function
+    with Pool(n_processes) as p:
+        output_all = np.vstack(p.map(partial_par_inner_function,iterable))
+    return output_all
 ```
+The outputs of Pool.map reside in a list.  So if the inner function returns a numpy array with every iteration, the mapped function will generate a list of numpy arrays, which can be easily worked-with (e.g. I used `np.vstack` to create a matrix over the list of 1D arrays in my example).
 
-The most important rule to follow is that all operations should be defined functionally in the preamble of your program.  We only actually call these operations subject to the following conditional:
+The critical thing is that all operations should be defined within functions in the preamble of your program.  We only actually call these operations subject to the following conditional:
 ```python
 if __name__ == '__main__':
     n_processes = 20
-    output = outer_function(n_processes)
+    ## define input1,input2 and iterable through some function nested into the outer-function above, or globally, here and call into the outer-function
+    output_all = outer_function(n_processes,input1,input2,iterable)
 ``` 
-Here the function should call all operations through a series of nested functions.  XX explain what will happen if you call operations above.
+Here the function should call all operations through a series of nested functions.  The objects `input1`,`input2` and `iterable` need to be defined either in one of the nested functions or subsequent to the `if __name__ == '__main__'` conditional, if defined globally.  If any operations are actually called prior to the `if __name__ == '__main__'` conditional, those operations will be performed with every iteration on the child processes.  Obviously this will dramatically slow down your program, often taking longer than a serial `for-loop` and completely defeating the point of parallelism.
 
 # Just-in-time compilation
 
