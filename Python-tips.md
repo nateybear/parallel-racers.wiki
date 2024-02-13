@@ -45,5 +45,6 @@ Add the `@jit()` decorator immediately preceding any user-defined function you w
 def jitted_function(input):
     ## stuff
 ``` 
-Note that numba supports only a limited range of numpy operations.  For example, linear algebra operations are unsupported for tensors of more than two-dimensions (rather than broadcast across additional dimensions as in base numpy).  [List of `numpy` operations supported in `numba`.](https://numba.readthedocs.io/en/0.51.2/reference/numpysupported.html)
+Note that numba supports only a limited range of numpy operations.  For example, linear algebra operations are unsupported for tensors of more than two-dimensions (rather than broadcast across additional dimensions as in base numpy).
+[List of `numpy` operations supported in `numba`.](https://numba.readthedocs.io/en/0.51.2/reference/numpysupported.html)
 
