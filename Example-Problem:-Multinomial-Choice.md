@@ -1,4 +1,4 @@
-We implement a simulated multinomial choice problem to test the multithreading capabilities of the VM, utilizing loops, vectorized operations and/or just-in-time compilation, at times and depending on language. [Multinomial choice scripts](/nateybear/parallel-racers/tree/main/multinomial).
+We implement a simulated multinomial choice problem to test the multithread/process capabilities of the VM, utilizing loops, vector and broadcast operations and/or just-in-time compilation, at times and depending on language. [Multinomial choice scripts](/nateybear/parallel-racers/tree/main/multinomial).
 
 Separately, we implement a fake version of the Rust problem (dynamic model of bus engine replacement), in which we perform value function iteration once, given a guess of parameters, to calculate choice-specific value functions and conditional choice probabilities (CCPs).  Then given fake data and our CCPs, we compute the total log likelihood across observations. Excluding the contraction mapping, the Rust likelihood calculation is effectively a binomial choice problem.  [Rust scripts](/nateybear/parallel-racers/tree/main/rust).
 
@@ -41,7 +41,7 @@ end
 ```
 
 # python
-The serial implementation in python is nearly identical to that in julia: broadcast operations over three-dimensional tensors.  However, this implementation by default is slower than in julia because julia ``jit`` compiles these operations automatically, while python does not.
+The base implementation in python is nearly identical to that in julia: broadcast operations over three-dimensional tensors.  However, this implementation by default is slower than in julia because julia ``jit`` compiles these operations automatically, while python does not.
 
 `numpy` vector and broadcast operations are precompiled to C and benefit from implicit parallelization.  So they apparently cannot be additionally multithreaded.  However, one can speed up calculation time for the serial implementation, such that its performance is comparable to that of julia by telling python to use [just-in-time (jit) compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation).
 
