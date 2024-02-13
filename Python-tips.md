@@ -39,13 +39,40 @@ Ultimately, you should call all operations through a series of nested functions 
 # Just-in-time compilation
 
 ## `jax`
+[Read the docs.](https://jax.readthedocs.io/en/latest/jax-101/02-jitting.html).  First, import `jax` and `jnp` (jax's numpy variant):
+```python
+import jax
+import jax.numpy as jnp
+``` 
+Converting existing code in base-python and numpy to jax is very easy.  Replace any `np` (numpy) call with `jnp`, for example 
+```python
+np.mean(X)
+``` 
+becomes
+```python
+jnp.mean(X)
+``` 
+Having defined the function we want to jit compile:
+```python
+def a_function(in):
+    ## stuff
+    return out
+``` 
+we will now tell `jax` to jit-compile our function:
+```python
+a_function_jitted = jax.jit(a_function)
+``` 
+When we actually call the function, we need to tell `jax` to `block_until_ready()` due to `jax's` asynchronous execution model.
+```python
+out = a_function_jitted(in) 
+``` 
 
 ## `numba`
 [Read the docs.](https://numba.readthedocs.io/en/stable/user/jit.html)  First, import `jit`:
 ```python
 from numba import jit
 ``` 
-Add the `@jit()` decorator immediately preceding any user-defined function you would like to jit-compile.  For example,
+Add the `@jit()` decorator immediately preceding any user-defined function (in base python and/or numpy) you would like to jit-compile.  For example,
 ```python
 @jit()
 def jitted_function(input):
