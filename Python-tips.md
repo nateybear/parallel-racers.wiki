@@ -30,10 +30,11 @@ The critical thing is that all operations should be defined within functions in 
 ```python
 if __name__ == '__main__':
     n_processes = 20
-    ## define input1,input2 and iterable through some function nested into the outer-function above, or globally, here and call into the outer-function
+    ## define input1,input2 and iterable through some function nested into the outer-function above
+    ## or define them globally, here and call as inputs to the outer-function
     output_all = outer_function(n_processes,input1,input2,iterable)
 ``` 
-Here the function should call all operations through a series of nested functions.  The objects `input1`,`input2` and `iterable` need to be defined either in one of the nested functions or subsequent to the `if __name__ == '__main__'` conditional, if defined globally.  If any operations are actually called prior to the `if __name__ == '__main__'` conditional, those operations will be performed with every iteration on the child processes.  Obviously this will dramatically slow down your program, often taking longer than a serial `for-loop` and completely defeating the point of parallelism.
+Ultimately, you should call all operations through a series of nested functions or a sequence of functions subject to the conditional above.  The objects `input1`,`input2` and `iterable` need to be defined either in one of the nested functions or subsequent to the `if __name__ == '__main__'` conditional, if defined globally.  If any operations are actually called prior to the `if __name__ == '__main__'` conditional, those operations will be performed with every iteration on the child processes.  Obviously this will dramatically slow down your program, often taking longer than a serial `for-loop` and completely defeating the point of parallelism.
 
 # Just-in-time compilation
 
