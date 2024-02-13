@@ -35,3 +35,15 @@ Here the function should call all operations through a series of nested function
 ## `jax`
 
 ## `numba`
+[Read the docs.](https://numba.readthedocs.io/en/stable/user/jit.html)  First, import `jit`:
+```python
+from numba import jit
+``` 
+Add the `@jit()` decorator immediately preceding any user-defined function you would like to jit-compile.  For example,
+```python
+@jit()
+def jitted_function(input):
+    ## stuff
+``` 
+Note that numba supports only a limited range of numpy operations.  For example, linear algebra operations are unsupported for tensors of more than two-dimensions (rather than broadcast across additional dimensions as in base numpy).  [List of `numpy` operations supported in `numba`.](https://numba.readthedocs.io/en/0.51.2/reference/numpysupported.html)
+
