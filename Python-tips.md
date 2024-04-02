@@ -82,3 +82,22 @@ Note that numba supports only a limited range of numpy operations.  For example,
 
 [List of `numpy` operations supported in `numba`.](https://numba.readthedocs.io/en/0.51.2/reference/numpysupported.html)
 
+# Multithreading
+[Many numpy functions are already multithreaded](https://superfastpython.com/multithreaded-numpy-functions/), meaning that they are already internally parallelized by splitting the operation into sequences of instructions (threads) that are fed to the CPU.  On one hand, this means that a single performance of the numpy operation cannot be further sped up by additional multithreading (it is already optimized).  On the other hand, it means you should be conscious of the fact that numpy (and perhaps other packages) are generating multiple threads and thus using multiple cores per CPU process.  If, for example, you are taking an inverse of a large matrix, you may find that numpy generates many threads to accomplish this.  And so if this inverse is taken within a multiprocessing.pool environment where the pool spawns multiple subprocesses, you may find that the number of cores used per process multiplied by the number of processes quickly exceeds the CPU capacity and cause the program to stall.  See [example 1](https://rcpedia.stanford.edu/topicGuides/parallelProcessingPython.html), and [example 2](https://stackoverflow.com/questions/30791550/limit-number-of-threads-in-numpy).  In situations like this, it is best to control the number of threads used by numpy (and other packages that also multithread) in addition to controlling the number of subprocesses spawned by the pool.  To limit the maximum number of threads, you should write something like the following (before importing numpy):
+```python
+import os
+
+# set number of CPUs to multithread on
+ncore = "1"
+
+# set environment variables
+# have to set these before importing numpy and other packages
+os.environ["OMP_NUM_THREADS"] = ncore
+os.environ["OPENBLAS_NUM_THREADS"] = ncore
+os.environ["MKL_NUM_THREADS"] = ncore
+os.environ["VECLIB_MAXIMUM_THREADS"] = ncore
+os.environ["NUMEXPR_NUM_THREADS"] = ncore
+
+import numpy as np
+from multiprocessing import Pool
+```
