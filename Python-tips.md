@@ -88,7 +88,7 @@ Note that numba supports only a limited range of numpy operations.  For example,
 import os
 
 # set number of CPUs to multithread on
-ncore = "1"
+ncore = "6"
 
 # set environment variables
 # have to set these before importing numpy and other packages
