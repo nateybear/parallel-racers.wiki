@@ -8,15 +8,15 @@ Separately, we implement a fake version of the Rust problem (dynamic model of bu
 
 10 product choices, each with scalar product characteristic $X_j$.
 
-We assume that there is an unobserved consumer-specific component of the indirect utility, $S_i$. We assume that $S_i$ is i.i.d normal and use 1,000 simulation draws for each consumer to form the simulated-likelihood. 
+We assume that there is an unobserved consumer-specific component of the indirect utility, $S_i$. We assume that $S_i$ is i.i.d normal and use 1,000 simulation draws $S_{is}$ for each consumer to form the simulated-likelihood. 
 
-Given parameters, $\beta = (\beta_0, \beta_1, \beta_2)$, the indirect utility for the $i$-th consumer and the $j$-th product is given by, 
+Given parameters, $\beta = (\beta_0, \beta_1, \beta_2)$, the indirect utility for the $i$-th consumer and the $j$-th product and the $s$-th simulant is given by, 
 
-$U_{ij} = \beta_0 + (\beta_1 + \beta_2 W_i + \beta_3 S_i) X_j + \varepsilon_{ij}$. 
+$U_{ijs} = \beta_0 + (\beta_1 + \beta_2 W_i + \beta_3 S_{is}) X_j + \varepsilon_{ijs}$. 
 
-Where $\varepsilon_{ij}$ is the idiosyncratic component, which is assumed to be distributed according to a type 1 extreme value distribution.
+Where $\varepsilon_{ijs}$ is the idiosyncratic component, which is assumed to be distributed according to a type 1 extreme value distribution.
 
-We draw $(X_j, W_i, S_i)$ for each of the individuals and products, generate a vector of fake consumer choices, and assume fixed parameter values. Then we measure the time it takes to compute conditional choice probabilities (CCPs) for each consumer-choice pair, integrating-out simulants (using the 1000 draws of $S_i$), as well as the total log-likelihood given the fake choices.
+We draw $(X_j, W_i, S_{is})$ for each of the individuals and products, generate a vector of fake consumer choices, and assume fixed parameter values. Then we measure the time it takes to compute conditional choice probabilities (CCPs) for each consumer-choice pair, integrating-out simulants (using the 1000 draws of $S_{is}$), as well as the total log-likelihood given the fake choices.
 
 # julia
 
