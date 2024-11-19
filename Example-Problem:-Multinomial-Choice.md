@@ -4,9 +4,9 @@ Separately, we implement a fake version of the Rust problem (dynamic model of bu
 
 # Multinomial Choice Assumptions
 
-100,000 consumers, each with an observed scalar individual characteristic $W_i$.
+100,000 consumers $i$, each with an observed scalar individual characteristic $W_i$.
 
-10 product choices, each with scalar product characteristic $X_j$.
+10 product choices $j$, each with scalar product characteristic $X_j$.
 
 We assume that there is an unobserved consumer-specific component of the indirect utility, $S_i$. We assume that $S_i$ is i.i.d normal and use 1,000 simulation draws $S_{is}$ for each consumer to form the simulated-likelihood. 
 
