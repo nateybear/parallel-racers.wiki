@@ -10,7 +10,7 @@ Separately, we implement a fake version of the Rust problem (dynamic model of bu
 
 We assume that there is an unobserved consumer-specific component of the indirect utility, $S_i$. We assume that $S_i$ is i.i.d normal and use 1,000 simulation draws $S_{is}$ for each consumer to form the simulated-likelihood. 
 
-Given parameters, $\beta = (\beta_0, \beta_1, \beta_2)$, the indirect utility for the $i$-th consumer and the $j$-th product and the $s$-th simulant is given by, 
+Given parameters, $\beta = (\beta_0, \beta_1, \beta_2, \beta_3)$, the indirect utility for the $i$-th consumer and the $j$-th product and the $s$-th simulant is given by, 
 
 $U_{ijs} = \beta_0 + (\beta_1 + \beta_2 W_i + \beta_3 S_{is}) X_j + \varepsilon_{ijs}$. 
 
