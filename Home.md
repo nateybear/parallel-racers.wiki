@@ -72,7 +72,8 @@ child_seeds = ss.spawn(10)
 # Generate a list of RNGs, each seeded by one of the 10 child seeds.
 streams = [default_rng(s) for s in child_seeds]
 
-# For convenience, can avoid direct use of SeedSequence, instead spawn the same RNGs ('streams') directly from a parent generator.
+# For convenience, can avoid direct use of SeedSequence,
+# instead spawn the same RNGs ('streams') directly from a parent generator.
 parent_rng = default_rng(12345)
 streams = parent_rng.spawn(10)
 
