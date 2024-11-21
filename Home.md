@@ -54,9 +54,14 @@ Typically, you want to think about problems that are “embarrassingly parallel.
 
 # Pseudo-Random Number Generation (P-RNG)
 
-When we ask a computer to generate a sequence of "random" numbers, it actually generates a sequence of numbers that only approximate randomness because computers are not good at doing anything truly randomly.  Instead, software will algorithmically produce a stream of pseudo-random numbers from a seed state by deterministically updating the seed state in a way that exhibits stochastic properties.  When we draw random numbers in a programming environment, we are either interacting with 1) a global RNG and a seed that is unknown to the user (from system entropy) or a seed defined by the user, or 2) a user-defined RNG with a user-defined seed.  Research often necessitates generating data randomly and that the results must be reproducible.  So in the first place, it is important to understand how your chosen programming language handles pseudo-random number generation and best-practices for ensuring your random sequence consistently approximates a random sequence.  For example, in Python, the best-practice is to avoid using the global RNG and to instead seed a user-defined random number generator.  For example:
+When we ask a computer to generate a sequence of "random" numbers, it actually generates a sequence of numbers that only approximate randomness because computers are not good at doing anything truly randomly.  Instead, software will algorithmically produce a stream of pseudo-random numbers from a seed state by deterministically updating the seed state in a way that exhibits stochastic properties.  When we draw random numbers in a programming environment, we are either interacting with 1) a global RNG and a seed that is unknown to the user (from system entropy) or a seed defined by the user, or 2) a user-defined RNG with a user-defined seed.  Research often necessitates generating data randomly and that the results must be reproducible.  So in the first place, it is important to understand how your chosen programming language handles pseudo-random number generation and best-practices for ensuring your random sequence consistently approximates a random sequence.  For example, in Python, the best-practice is to avoid using the global RNG and to instead seed a user-defined random number generator, which can be passed to functions.  For example:
 
-XX
+```python
+from numpy.random import default_rng
+
+rng = default_rng(12345)                 # seed RNG (seed can be any number)
+draws = rng.normal(0,1,size=(10,10))     # (10,10) matrix of draws from std. normal
+```
 
 If using parallel processing, however, more care is required.  For example, in Python, if one passed the user-defined RNG above to each child process and used it to draw random numbers in the same way on each child process, identical sequences would be drawn.  It is unlikely that this could be the intended outcome because a more efficient approach would have been to draw the random numbers outside of the parallel process and pass the resulting data structure identically to the child processes.
 
