@@ -72,6 +72,12 @@ child_seeds = ss.spawn(10)
 # Generate an RNG seeded by each of the 10 child seeds
 streams = [default_rng(s) for s in child_seeds]
 
+# Can avoid direct use of SeedSequence, just spawn the same RNGs (streams) from a parent generator
+parent_rng = default_rng(12345)
+streams = parent_rng.spawn(10)
+
+# Or use one of the child seeds to produce (4) grandchildren
+grandchildren = streams[0].spawn(4)
 ```
 
 More information about P-RNG in Python: [link](https://numpy.org/doc/stable/reference/random/generator.html).  More about hazards and best-practices of P-RNG with parallel computing: [link 1](https://numpy.org/doc/stable/reference/random/parallel.html), [link 2](https://blog.scientific-python.org/numpy/numpy-rng/).
