@@ -14,7 +14,7 @@ def par_inner_function(input1,input2,iterable):
     return output
     ## returns a list of outputs corresponding to each element of iterable
 ```
-The iterable should be mapped into the parallelized function under `Pool.map` (or `starmap` for multiple iterables--check the docs) in an outer function.  But first, we freeze inputs other than the iterable into the inner function, generating a partial function.
+The iterable should be mapped into the parallelized function under `Pool.map` (or `starmap` for multiple iterables--check the [documentation](https://docs.python.org/3/library/multiprocessing.html#multiprocessing.pool.Pool)) in an outer function.  But first, we freeze inputs other than the iterable into the inner function, generating a partial function.
 ```python
 def outer_function(n_processes,input1,input2,iterable):
     ## freeze inputs other than iterable into partial function, so they can be distributed to each child process
