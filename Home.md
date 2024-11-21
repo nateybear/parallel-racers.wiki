@@ -62,7 +62,17 @@ If performing parallel processing, however, more thought is required.  For examp
 
 It is more likely that the researcher wants to draw different, independent sequences of random numbers on each child process.  To accomplish this, one should instead spawn a `SeedSequence`, from which children can be spawned.  These children can be used as individual seeds for an individual RNG or treated as their own `SeedSequence` to produce grandchildren, and so on.  From a `SeedSequence`, a researcher should spawn as many child seeds as child processes they plan to use, and then use these seeds to seed an RNG for each child process, then pass these RNGs to the child processes in an iterable (list or tuple in Python).  Having done this, each child process is endowed its own independent RNG and stream of pseudo-random states, all of which is then reproducible from the initial seed of the initial `SeedSequence`.  For example:
 
-XX
+```python
+from numpy.random import SeedSequence, default_rng
+
+ss = SeedSequence(12345)
+
+# Spawn off 10 child SeedSequences to pass to child processes.
+child_seeds = ss.spawn(10)
+# Generate an RNG seeded by each of the 10 child seeds
+streams = [default_rng(s) for s in child_seeds]
+
+```
 
 More information about P-RNG in Python: [link](https://numpy.org/doc/stable/reference/random/generator.html).  More about hazards and best-practices of P-RNG with parallel computing: [link 1](https://numpy.org/doc/stable/reference/random/parallel.html), [link 2](https://blog.scientific-python.org/numpy/numpy-rng/).
 
