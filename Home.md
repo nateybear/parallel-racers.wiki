@@ -54,4 +54,4 @@ Typically, you want to think about problems that are “embarrassingly parallel.
 
 # Pseudo-Random Number Generation
 
-XX Python example.  Discuss parallelized version and steal code from numpy site.
+XX Python example.  Discuss parallelized version and steal code from numpy site. Say something about Julia and Matlab?
