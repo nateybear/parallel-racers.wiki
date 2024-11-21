@@ -24,7 +24,7 @@ def outer_function(n_processes,input1,input2,iterable):
         output_all = np.vstack(p.map(partial_par_inner_function,iterable))
     return output_all
 ```
-The outputs of Pool.map reside in a list.  So if the inner function returns a numpy array with every iteration, the mapped function will generate a list of numpy arrays, which can be easily worked-with (e.g. I used `np.vstack` to create a matrix over the list of 1D arrays in my example).
+The outputs of Pool.map reside in a list (unlike the output of base python's map function--a map object--which must be coerced to a list).  So if the inner function returns a numpy array with every iteration, the mapped function will generate a list of numpy arrays, which can be easily worked-with (e.g. I used `np.vstack` to create a matrix over the list of 1D arrays in my example).
 
 The critical thing is that all operations should be defined within functions in the preamble of your program.  We only actually call these operations subject to the following conditional:
 ```python
