@@ -55,12 +55,15 @@ Typically, you want to think about problems that are “embarrassingly parallel.
 # Pseudo-Random Number Generation (P-RNG)
 
 When we ask a computer to generate a sequence of "random" numbers, it actually generates a sequence of numbers that only approximate randomness, algorithmically producing a stream of pseudo-random numbers from a seed state (by deterministically updating the seed state in a way that exhibits properties of randomness).  When we draw random numbers in a programming environment, we are either interacting with 1) a global RNG and a seed that is unknown to the user (from system entropy) or a seed defined by the user, or 2) a user-defined RNG with a user-defined seed.  Research often necessitates generating data randomly and that the results must be reproducible.  So in the first place, it is important to understand how your chosen programming language handles pseudo-random number generation and best-practices for ensuring your random sequence consistently approximates a random sequence.  For example, in Python, the best-practice is to avoid using the global RNG and to instead seed a user-defined random number generator.  For example:
+
 XX
 
 If performing parallel processing, however, more thought is required.  For example, in Python, if one passed the user-defined RNG to each child process and used it to draw random numbers in the same way on each child process, identical sequences would be drawn.  It is unlikely that this was the intended outcome, because a more efficient approach would have been to draw the random numbers outside of the parallel process and pass the resulting object(s) identically to the child processes.
 
 It is more likely that the researcher wants to draw different, independent sequences of random numbers on each child process.  To accomplish this, one should instead spawn a `SeedSequence`, from which children can be spawned.  These children can be used as individual seeds for an individual RNG or treated as their own `SeedSequence` to produce grandchildren, and so on.  From a `SeedSequence`, a researcher should spawn as many child seeds as child processes they plan to use, and then use these seeds to seed an RNG for each child process, then pass these RNGs to the child processes in an iterable (list or tuple in Python).  Having done this, each child process is endowed its own independent RNG and stream of pseudo-random states, all of which is then reproducible from the initial seed of the initial `SeedSequence`.  For example:
+
 XX
 
+More information about P-RNG in Python: [link](https://numpy.org/doc/stable/reference/random/generator.html).  More about hazards and best-practices of P-RNG with parallel computing: [link 1](https://numpy.org/doc/stable/reference/random/parallel.html), [link 2](https://blog.scientific-python.org/numpy/numpy-rng/).
 
 Say something about Julia and Matlab?
