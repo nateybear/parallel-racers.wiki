@@ -39,7 +39,7 @@ Ultimately, you should call all operations through a series of nested functions 
 # Just-in-time compilation
 
 ## `jax`
-[Read the docs.](https://jax.readthedocs.io/en/latest/jax-101/02-jitting.html).  First, import `jax` and `jnp` (jax's numpy variant):
+[Read the docs](https://jax.readthedocs.io/en/latest/jax-101/02-jitting.html).  First, import `jax` and `jnp` (jax's numpy variant):
 ```python
 import jax
 import jax.numpy as jnp
