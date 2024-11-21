@@ -54,4 +54,5 @@ Typically, you want to think about problems that are “embarrassingly parallel.
 
 # Pseudo-Random Number Generation
 
+When we ask a computer to generate a sequence of "random" numbers, it really generates a sequence of numbers that approximate randomness, algorithmically generating a stream of pseudo-random numbers from a seed state.
 XX Python example.  Discuss parallelized version and steal code from numpy site. Say something about Julia and Matlab?
