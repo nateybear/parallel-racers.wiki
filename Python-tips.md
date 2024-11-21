@@ -10,7 +10,7 @@ import functools
 Now define our function to be parallelized.  This replaces a `for-loop` and takes an iterable input (e.g. a python list).
 ```python
 def par_inner_function(input1,input2,iterable):
-    ## operations performed in parallel for each element of iterable
+    ## operations performed in parallel for each element of iterable, using input1 and input2
     return output
     ## returns a list of outputs corresponding to each element of iterable
 ```
