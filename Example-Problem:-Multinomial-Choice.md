@@ -57,9 +57,9 @@ As mentioned above, for some operations such as taking exponents, `numpy` faces 
 To demonstrate the overhead issues with vectorized power functions, including `np.exp`, we ran some simple tests ([code](https://github.com/nateybear/parallel-racers/blob/main/speed_comps/samples_for_presentation/np_exp_v_math_exp.py)).  We draw a vector of one million random numbers from $U[0,1]$ in `numpy` and take exponentials of each element of the vector in three different ways.  First, we use `np.exp` which is designed to exponentiate entire arrays (the use of the power operator ** compiles to numpy and vectorizes in the same way).  Second we use math.exp, a base python function that can only apply to scalars, while iterating over indices using python's `map` function, which "works as an iterator to return a result after applying a function to every item of an iterable."  So in a sense, this is a serial implementation, however `map` effectively "manually vectorizes" the function onto the iterable.  Third, we perform a true serial implementation, using a for-loop to iterate over indices.  We run each exponentiation method 100 times on the length-million vector and compute the average run time for each method.  The results are:
 
 ```
-np.exp time over 100 runs, 10^6 obs: 10.19 milliseconds
-mapped math.exp time over 100 runs, 10^6 obs: 0.00026 milliseconds     
-for-loop math.exp time over 100 runs, 10^6 obs: 339.47 milliseconds
+np.exp time over 100 runs, 10^6 draws: 10.19 milliseconds
+mapped math.exp time over 100 runs, 10^6 draws: 0.00026 milliseconds     
+for-loop math.exp time over 100 runs, 10^6 draws: 339.47 milliseconds
 ```
 
 The "manually vectorized" `map` implementation is the fastest by orders of magnitude, even though it comes from an iterator.  Here, it is 39,000 times faster than the implicitly parallelized `np.exp` function.  And it is 1.3 million times faster than the true serial (for-loop) implementation.
